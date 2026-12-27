@@ -21,6 +21,7 @@ Setup: `npm ci`, then `npm run build`.
 | Change | Checks |
 | --- | --- |
 | `content/` or `data/` Markdown | `npm run lint-content -- --errors-only --paths <files>` |
+| Rendering of changed articles | `CHANGED_FILES="<files>" npm test -- src/content-render/tests/render-changed-and-deleted-files.js` |
 | Code in `src/` | `npm test -- src/<subject>/tests/<file>`, `npx eslint <files>`, `npm run tsc`, `npm run prettier-check` |
 | Rendering or page components | `ROOT=src/fixtures/fixtures npm test -- src/fixtures/tests/<file>` |
 
@@ -35,6 +36,7 @@ To view pages, run `npm start` and open `http://localhost:4000`.
 
 ## Lessons
 
-- **Use Node 20.18 for Jest.** Node 20.20 and 22 fail in `globalSetup` with `ERR_REQUIRE_ASYNC_MODULE`. Without switching versions, run `npx -y -p node@20.18.1 -- npm test -- <path>`.
+- **Use Node 20.18 for Jest and the site.** On Node 20.20 and 22, Jest fails in `globalSetup` with `ERR_REQUIRE_ASYNC_MODULE`. The site also refuses to start on Node 22. Without switching versions, put `npx -y -p node@20.18.1 --` before the command, as in `npx -y -p node@20.18.1 -- npm test -- <path>`.
 - **Run `npm run build` again after `npm start`.** The dev server replaces the production build in `.next`, and Jest then fails because `.next/BUILD_ID` is missing.
 - **Jest starts its own server on port 4000.** Stop the dev server first, and don't run two server-backed test runs at once. Tests that don't need a server can use `START_JEST_SERVER=false`.
+- **Always set `CHANGED_FILES` for the changed-articles render test.** Without it, the test passes but checks no articles.
